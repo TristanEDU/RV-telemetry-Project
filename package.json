@@ -1,0 +1,25 @@
+{
+  "name": "rv-telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n hub,dashboard -c cyan,magenta \"npm run dev --workspace @rv/hub\" \"npm run dev --workspace @rv/dashboard\"",
+    "build": "npm run build --workspace @rv/dashboard && npm run typecheck --workspace @rv/hub",
+    "start": "npm run start --workspace @rv/hub",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=RV Telemetry Hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rvtelemetry
+Group=rvtelemetry
+WorkingDirectory=/opt/rv-telemetry
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=8787
+Environment=RV_DATA_DIR=/var/lib/rv-telemetry
+Environment=SIMULATOR_ENABLED=false
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/rv-telemetry
+
+[Install]
+WantedBy=multi-user.target
